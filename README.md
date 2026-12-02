@@ -38,10 +38,10 @@ dpkg-deb -x microsoft-edge-stable_155.0.4283.45-1_amd64.deb . && rm *.deb && cd 
 
 ```bash
 uv sync
-uv run python main.py [url]
+uv run python main.py
 ```
 
-The mode is picked from the URL:
+Paste the URL at the prompt. The mode is picked from the URL:
 
 | URL shape | Mode | Output |
 |---|---|---|

@@ -22,7 +22,7 @@ YTDLP_AUDIO_FLAGS = (
     "--add-metadata  --windows-filenames"
 )
 
-USAGE = f"""usage: python main.py <url>
+USAGE = f"""usage: uv run python main.py
 
 mode is auto-detected from the URL:
   channel discography:  {MUSIC_BASE_URL}/@handle  or  {MUSIC_BASE_URL}/channel/UC...
@@ -283,10 +283,8 @@ def grab_discography(channel_url: str):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit(USAGE)
-
-    mode, url = classify_url(sys.argv[1])
+    url = input("URL: ")
+    mode, url = classify_url(url)
     Path(WSL_MUSIC_BASE).mkdir(exist_ok=True)
     print(f"mode: {mode}\nurl:  {url}\n")
 
