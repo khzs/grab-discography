@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import date
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -12,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 PROJECT_DIR = Path(__file__).parent.resolve()
 LOCAL_EDGE = PROJECT_DIR / ".venv" / "edge" / "opt" / "microsoft" / "msedge" / "msedge"
-WSL_MUSIC_BASE = "/mnt/c/Users/khzso/Music"
+WSL_MUSIC_BASE = f"/mnt/c/Users/khzso/Music/inbox/{date.today().isoformat()}"
 MUSIC_BASE_URL = "https://music.youtube.com"
 
 YTDLP_AUDIO_FLAGS = (
@@ -286,6 +287,7 @@ def main():
         sys.exit(USAGE)
 
     mode, url = classify_url(sys.argv[1])
+    Path(WSL_MUSIC_BASE).mkdir(exist_ok=True)
     print(f"mode: {mode}\nurl:  {url}\n")
 
     if mode == "album":
